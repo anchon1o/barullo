@@ -50,6 +50,20 @@ main{flex:1;display:flex;flex-direction:column;position:relative;overflow:hidden
 </header>
 <main id="main"></main>
 </div>
+<style>
+button.ident{padding:0;min-height:0}
+.pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pk.s{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pk button{min-height:42px;padding:0;border-radius:12px;box-shadow:none;display:grid;place-items:center}
+.pk button svg{width:62%;height:62%}
+.pk button.tk{opacity:.22}
+.pk button.me{outline:3px solid var(--ink);outline-offset:2px}
+.snd{display:flex;gap:6px}.snd button{flex:1;min-height:38px;font-size:13px;padding:4px;box-shadow:0 3px 0 var(--dk)}.snd button.on{background:var(--mi);color:var(--bg)}
+.ordn{font-family:"Tilt Warp",sans-serif;font-size:min(22vw,100px);color:#17142e}
+i.vbig{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden}
+.bars{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px}
+.bar2{height:18px;border-radius:99px;background:#0003;overflow:hidden}.bar2 i{display:block;height:100%;border-radius:99px}
+</style>
 <div id="net"></div>
 
 <style>
@@ -73,7 +87,7 @@ main{flex:1;display:flex;flex-direction:column;position:relative;overflow:hidden
 .codebox{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--le);color:var(--bg);border-radius:22px;padding:8px 10px 8px 16px;box-shadow:0 5px 0 #b8901a}
 .codebox small{display:block;font-size:12px;font-weight:800;opacity:.75}
 .codebox b{font-family:"Tilt Warp",sans-serif;font-weight:400;font-size:36px;letter-spacing:5px;line-height:1}
-.codebox .me{width:52px;height:52px;border-radius:16px;overflow:hidden;flex:none}
+.codebox .me{width:52px;height:52px;border-radius:16px;overflow:hidden;flex:none;padding:0;min-height:0;box-shadow:none}
 .codebox .me svg{width:100%;height:100%}
 .strip{display:flex;align-items:center;gap:8px}
 .faces{display:flex;flex:1;overflow:hidden;padding-left:8px}
@@ -85,9 +99,10 @@ i svg{width:100%;height:100%;display:block}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--mut);transition:left .15s}
 .sw.on{background:var(--mi)}.sw.on::after{left:28px;background:#fff}
 .tg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:800}
-.games{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0}
+.games{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:18px;min-height:0;position:relative;font-size:12.5px;line-height:1.1;text-align:center;background:var(--c2)}
-.tile svg{width:min(42px,7vh);height:min(42px,7vh);flex:none}
+.tile svg{width:min(34px,5.6vh);height:min(34px,5.6vh);flex:none}
+.tile{font-size:11.5px!important;padding:4px 2px!important;border-radius:16px!important}
 .tile .mx{position:absolute;top:5px;right:8px;font-size:11px;color:var(--mi)}
 .tile.sur{background:var(--co);color:#fff}
 .seat{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
@@ -204,6 +219,25 @@ eu:{tag:"Mugikor batzuentzako jolasak mahai gainean",name:"Zure izena",create:"M
 bomb:"Patata beroa",bombD:"Ukitu hurrengo mugikorrera pasatzeko, lehertu baino lehen. Lehertzen zaionak ez du punturik.",react:"Erreflexuak",reactD:"Berde jartzean, ukitu. Aurreratzen bazara, txandatik kanpo. 3 txanda.",mole:"Satorrak",moleD:"Jo zure mugikorrean ateratzen diren satorrak. Urrezkoak +3, bonbak −2. 30 segundo.",rope:"Soka-tira",ropeD:"Taldeka: ukitu gelditu gabe soka zuen aldera eramateko.",simon:"Mahaiko Simon",simonD:"Kooperatiboa: mugikorrak ordena batean pizten dira. Errepikatu ukituz, edonorenak izanda ere.",ten:"Hamar segundo",tenD:"Kontatu buruan eta ukitu justu 10 segundotan. Erlojua 3 segundotan desagertzen da.",duel:"Koloreen duelua",duelD:"Mugikorrak nahastuta. Bi kolore pizten dira: zurea bada, ukitu beste pertsonak baino lehen. Kontrakoa ukitzen baduzu, puntua ematen diozu.",shuffle:"Bakoitzak berea",shuffleD:"Mugikorrak nahastuta. Kolore guztiak batera ateratzen dira: aurkitu zurea eta ukitu ahalik eta azkarren. Txanda bakoitzean pantaila gehiago.",hold:"Puxika",holdD:"Eutsi hatza mugikorrean: puxika puzten da eta puntuak batzen dituzu. Askatu lehertu baino lehen! 3 txanda.",race:"Lasterketa",raceD:"Ukitu zure mugikorra ahalik eta azkarren. Helmugara iristen diren lehen hirurek puntuak.",wheel:"Gurpila",wheelD:"Argiak bueltak ematen ditu mahaian. Zure mugikorrera iristean, ukitu! Iristen ez bazara edo argirik gabe ukitzen baduzu, kanpoan.",pairs:"Bikoteak",pairsD:"Kooperatiboa. Mugikor bakoitzak bi karta ditu: buelta eman eta aurkitu bikote guztiak ahalik eta azkarren.",vote:"Nor da gehien…?",voteD:"Galdera bat ateratzen da eta bakoitzak mahaiko norbait bozkatzen du. Gehiengoarekin bat bazatoz, puntua.",stroop:"Kolorea ala hitza",stroopD:"Ukitu bakarrik hitza eta tintaren kolorea bat datozenean. Huts egiten baduzu, kendu.",
 pass:"Ukitu pasatzeko!",careful:"Kontuz…",nextOne:"Zu zara hurrengoa!",exploded:"{n}(r)i lehertu zaio!",safe:"Salbatu zarete!",wait:"Itxaron…",tap:"UKITU!",early:"Aurreratu zara!",watch:"Begiratu…",repeat:"Errepikatu!",good:"Ondo!",level:"Maila",fail:"Huts egin duzue!",reached:"{n}. mailara iritsi zarete",keep:"Jarraitu kontatzen…",at10:"Ukitu 10 s-tan",done:"Eginda",pull:"TIRA!",won:"{n} taldeak irabazi du",bestT:"Denborarik onena: {n}",closest:"Hurbilena: {n}",holdOn:"Jarri hatza mugikorrean eta ez altxatu",holding:"Horrela! Ez askatu…",release:"Askatu nahi duzunean!",saved:"Gordeta!",late:"Berandu iritsi zara",out:"Kanpoan!",lightWait:"Itxaron argiari…",alive:"{n} jokoan",pairsT:"{n} s-tan amaitu duzue",pairsN:"{n}/{N} bikote",voted:"Bozkatuta. Itxaroten…",votes:"{n} boto",withMaj:"Gehiengoarekin bat etorri zara · +1",notMaj:"Oraingoan ez zara bat etorri",stroopTip:"Ukitu bat badatoz bakarrik",goal:"HELMUGA!"}
 };
+const T3={
+gl:{eco:"Eco",ecoD:"Por quendas. Os móbiles acéndense coa cor dunha persoa: esa persoa ten que repetir a secuencia tocándoos. Podedes poñer os móbiles desordenados pola mesa.",order:"Por orde",orderD:"Móbiles mesturados e cooperativo. Hai números repartidos polas pantallas: tocádeos de menor a maior canto antes. Cada erro suma 3 segundos.",bomb2:"Dúas bombas",bomb2D:"Como a pataca quente, pero con dúas bombas que viaxan en sentidos contrarios. Se che chegan as dúas, pásalas unha a unha.",relay:"Relevos",relayD:"Por equipos. Só corre unha persoa de cada equipo: toca 15 veces e pasa o testemuño á seguinte. Gaña o equipo que remate antes.",imp:"Impostor",impD:"Social. Todos ven unha palabra menos o impostor. Por quendas, cada quen di unha pista en voz alta; despois votades quen é. Se o pillades, sumades; se non, suma el.",
+ecoTurn:"Quenda de {n}",ecoRepeat:"{n}, repite!",ecoFail:"Fallou",ecoDone:"Secuencia completa!",nextN:"Seguinte: {n}",runLeft:"Quedan {n}",runWho:"Corre {n}",yourGo:"É a túa quenda!",impYou:"Es o impostor",impHint:"Escoita as pistas e disimula",impWord:"A palabra é",impStart:"Comeza {n}. Cada quen di unha pista en voz alta.",impVote:"Votar",impQ:"Quen é o impostor?",impCaught:"Pillado! O impostor era {n}",impWin:"{n} enganou a todos",wordWas:"Palabra: {n}",
+sound:"Son",snd_all:"Todos os móbiles",snd_host:"Só o anfitrión",snd_off:"Sen son",sndHint:"Só o anfitrión: conéctao a un altofalante e o resto calan.",pick:"A túa cor e o teu símbolo",pickHint:"Toca para cambialos",color:"Cor",symbol:"Símbolo",ok:"Listo"},
+es:{eco:"Eco",ecoD:"Por turnos. Los móviles se encienden con el color de una persona: esa persona tiene que repetir la secuencia tocándolos. Podéis poner los móviles desordenados por la mesa.",order:"En orden",orderD:"Móviles mezclados y cooperativo. Hay números repartidos por las pantallas: tocadlos de menor a mayor cuanto antes. Cada error suma 3 segundos.",bomb2:"Dos bombas",bomb2D:"Como la patata caliente, pero con dos bombas que viajan en sentidos contrarios. Si te llegan las dos, pásalas una a una.",relay:"Relevos",relayD:"Por equipos. Solo corre una persona de cada equipo: toca 15 veces y pasa el testigo a la siguiente. Gana el equipo que termine antes.",imp:"Impostor",impD:"Social. Todos ven una palabra menos el impostor. Por turnos, cada uno dice una pista en voz alta; después votáis quién es. Si lo pilláis, sumáis; si no, suma él.",
+ecoTurn:"Turno de {n}",ecoRepeat:"¡{n}, repite!",ecoFail:"Falló",ecoDone:"¡Secuencia completa!",nextN:"Siguiente: {n}",runLeft:"Quedan {n}",runWho:"Corre {n}",yourGo:"¡Te toca!",impYou:"Eres el impostor",impHint:"Escucha las pistas y disimula",impWord:"La palabra es",impStart:"Empieza {n}. Cada uno dice una pista en voz alta.",impVote:"Votar",impQ:"¿Quién es el impostor?",impCaught:"¡Pillado! El impostor era {n}",impWin:"{n} engañó a todos",wordWas:"Palabra: {n}",
+sound:"Sonido",snd_all:"Todos los móviles",snd_host:"Solo el anfitrión",snd_off:"Sin sonido",sndHint:"Solo el anfitrión: conéctalo a un altavoz y el resto se callan.",pick:"Tu color y tu símbolo",pickHint:"Toca para cambiarlos",color:"Color",symbol:"Símbolo",ok:"Listo"},
+ca:{eco:"Eco",ecoD:"Per torns. Els mòbils s'encenen amb el color d'una persona: aquesta persona ha de repetir la seqüència tocant-los. Podeu posar els mòbils desordenats per la taula.",order:"En ordre",orderD:"Mòbils barrejats i cooperatiu. Hi ha números repartits per les pantalles: toqueu-los de menor a major com més aviat millor. Cada error suma 3 segons.",bomb2:"Dues bombes",bomb2D:"Com la patata calenta, però amb dues bombes que viatgen en sentits contraris. Si te n'arriben dues, passa-les una a una.",relay:"Relleus",relayD:"Per equips. Només corre una persona de cada equip: toca 15 vegades i passa el testimoni a la següent. Guanya l'equip que acabi abans.",imp:"Impostor",impD:"Social. Tothom veu una paraula menys l'impostor. Per torns, cadascú diu una pista en veu alta; després voteu qui és. Si l'enxampeu, sumeu; si no, suma ell.",
+ecoTurn:"Torn de {n}",ecoRepeat:"{n}, repeteix!",ecoFail:"Ha fallat",ecoDone:"Seqüència completa!",nextN:"Següent: {n}",runLeft:"En queden {n}",runWho:"Corre {n}",yourGo:"Et toca!",impYou:"Ets l'impostor",impHint:"Escolta les pistes i dissimula",impWord:"La paraula és",impStart:"Comença {n}. Cadascú diu una pista en veu alta.",impVote:"Votar",impQ:"Qui és l'impostor?",impCaught:"Enxampat! L'impostor era {n}",impWin:"{n} ha enganyat a tothom",wordWas:"Paraula: {n}",
+sound:"So",snd_all:"Tots els mòbils",snd_host:"Només l'amfitrió",snd_off:"Sense so",sndHint:"Només l'amfitrió: connecta'l a un altaveu i la resta callen.",pick:"El teu color i el teu símbol",pickHint:"Toca per canviar-los",color:"Color",symbol:"Símbol",ok:"Fet"},
+eu:{eco:"Oihartzuna",ecoD:"Txandaka. Mugikorrak pertsona baten kolorearekin pizten dira: pertsona horrek sekuentzia errepikatu behar du ukituz. Mugikorrak mahaian nahastuta jar ditzakezue.",order:"Ordenean",orderD:"Mugikorrak nahastuta eta kooperatiboa. Zenbakiak pantailetan banatuta daude: ukitu txikienetik handienera ahalik eta azkarren. Akats bakoitzak 3 segundo gehitzen ditu.",bomb2:"Bi bonba",bomb2D:"Patata beroa bezala, baina kontrako noranzkoan doazen bi bonbarekin. Biak iristen bazaizkizu, banan-banan pasatu.",relay:"Erreleboak",relayD:"Taldeka. Talde bakoitzeko pertsona bakarra dabil korrika: 15 aldiz ukitu eta lekukoa hurrengoari pasatzen dio. Lehenik amaitzen duen taldeak irabazten du.",imp:"Inpostorea",impD:"Soziala. Denek ikusten dute hitz bat, inpostoreak izan ezik. Txandaka, bakoitzak pista bat esaten du ozen; gero nor den bozkatzen duzue. Harrapatzen baduzue, puntuak zuentzat; bestela, harentzat.",
+ecoTurn:"{n}(r)en txanda",ecoRepeat:"{n}, errepikatu!",ecoFail:"Huts egin du",ecoDone:"Sekuentzia osatuta!",nextN:"Hurrengoa: {n}",runLeft:"{n} falta",runWho:"{n} korrika",yourGo:"Zure txanda!",impYou:"Zu zara inpostorea",impHint:"Entzun pistak eta disimulatu",impWord:"Hitza hau da",impStart:"{n}(e)k hasten du. Bakoitzak pista bat esaten du ozen.",impVote:"Bozkatu",impQ:"Nor da inpostorea?",impCaught:"Harrapatuta! Inpostorea {n} zen",impWin:"{n}(e)k denak engainatu ditu",wordWas:"Hitza: {n}",
+sound:"Soinua",snd_all:"Mugikor guztiak",snd_host:"Anfitrioia bakarrik",snd_off:"Soinurik gabe",sndHint:"Anfitrioia bakarrik: konektatu bozgorailu batera eta besteak isilik.",pick:"Zure kolorea eta ikurra",pickHint:"Ukitu aldatzeko",color:"Kolorea",symbol:"Ikurra",ok:"Eginda"}};
+for(const l in T3)Object.assign(T[l],T3[l]);
+const IW={
+gl:["praia","hospital","aeroporto","biblioteca","circo","cine","supermercado","igrexa","ximnasio","zoo","pizza","polbo","paraugas","guitarra","bicicleta","vaca","castelo","volcán","dentista","voda","submarino","museo","tren","neve"],
+es:["playa","hospital","aeropuerto","biblioteca","circo","cine","supermercado","iglesia","gimnasio","zoo","pizza","pulpo","paraguas","guitarra","bicicleta","vaca","castillo","volcán","dentista","boda","submarino","museo","tren","nieve"],
+ca:["platja","hospital","aeroport","biblioteca","circ","cinema","supermercat","església","gimnàs","zoo","pizza","pop","paraigua","guitarra","bicicleta","vaca","castell","volcà","dentista","casament","submarí","museu","tren","neu"],
+eu:["hondartza","ospitalea","aireportua","liburutegia","zirkua","zinema","supermerkatua","eliza","gimnasioa","zooa","pizza","olagarroa","aterkia","gitarra","bizikleta","behia","gaztelua","sumendia","dentista","ezkontza","itsaspekoa","museoa","trena","elurra"]};
 const Q={
 gl:["Quen chegaría tarde á súa propia voda?","Quen aguantaría máis días nunha illa deserta?","Quen se faría famoso por un vídeo viral?","Quen perdería o móbil esta noite?","Quen cantaría no karaoke sen que llo pidan?","Quen riría no momento máis inoportuno?","Quen sería mellor presidente da comunidade de veciños?","Quen adoptaría dez gatos?","Quen gañaría un concurso da tele?","Quen se perdería na súa propia cidade?","Quen contaría un segredo sen querer?","Quen montaría unha festa un martes calquera?"],
 es:["¿Quién llegaría tarde a su propia boda?","¿Quién aguantaría más días en una isla desierta?","¿Quién se haría famoso por un vídeo viral?","¿Quién perdería el móvil esta noche?","¿Quién cantaría en el karaoke sin que se lo pidan?","¿Quién se reiría en el momento más inoportuno?","¿Quién sería mejor presidente de la comunidad de vecinos?","¿Quién adoptaría diez gatos?","¿Quién ganaría un concurso de la tele?","¿Quién se perdería en su propia ciudad?","¿Quién contaría un secreto sin querer?","¿Quién montaría una fiesta un martes cualquiera?"],
@@ -224,19 +258,19 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* ================= Constantes ================= */
 const SB_URL='https://pmvbllviitutbnoqpnrs.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
-const COL=['#ff6b4a','#5b8cff','#ffd23f','#3ee6b0','#ff7ac8','#b48cff','#ff9f1c','#7bdff2','#c6f24e','#e0a85a','#2ec4b6','#f4f1de','#ff4d6d','#a0c4ff','#ffb3c6','#8be38b','#ffd6a5','#a8a8b8','#d4a5ff','#b8e0d2'];
+const COL=['#ff5a5f','#5ab0ff','#fff06a','#5ee36b','#ff6fd8','#ff8c42','#a77bff','#33d1e0','#c6f24e','#ff8fab','#2fd5a8','#ffc53d','#7b8cff','#d27bff','#f5f0e1','#c49a6c','#2a9d8f','#a3b13a','#b0b3c6','#b5838d'];
 const MAXP=20;
-const SYM=['<circle cx="50" cy="50" r="40"/>','<path d="M50 8L92 88H8Z"/>','<path d="M50 6l12 30 32 2-25 20 8 32-27-18-27 18 8-32-25-20 32-2z"/>','<rect x="12" y="12" width="76" height="76" rx="6"/>','<path d="M50 88C10 60 8 30 28 20c12-6 22 2 22 12 0-10 10-18 22-12 20 10 18 40-22 68z"/>','<path d="M50 6l38 44-38 44-38-44z"/>','<path d="M62 8a42 42 0 1 0 28 66A34 34 0 1 1 62 8z"/>','<path d="M38 8h24v30h30v24H62v30H38V62H8V38h30z"/>','<path d="M28 10h44l22 40-22 40H28L6 50z"/>','<path d="M50 6C70 36 82 52 82 66a32 32 0 0 1-64 0c0-14 12-30 32-60z"/>','<path d="M58 4L18 56h26l-8 40 46-56H54z"/>','<path d="M20 8l30 30 30-30 12 12-30 30 30 30-12 12-30-30-30 30L8 80l30-30L8 20z"/>','<path fill-rule="evenodd" d="M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zm0 22a20 20 0 1 0 0 40a20 20 0 1 0 0-40z"/>','<path d="M50 6l42 30-16 52H24L8 36z"/>','<path d="M50 6l40 40H64v46H36V46H10z"/>','<path d="M8 80l6-52 22 22 14-36 14 36 22-22 6 52z"/>','<path d="M14 86C14 40 40 12 90 10c0 50-28 78-76 76z"/>','<path d="M26 80a18 18 0 0 1-2-36 22 22 0 0 1 42-10 18 18 0 0 1 22 20 14 14 0 0 1-4 26z"/>','<path d="M50 8l42 38h-12v44H20V46H8z"/>','<path d="M50 50L88 28A42 42 0 1 0 88 72z"/>'];
+const SYM=['<circle cx="50" cy="50" r="40"/>','<path d="M50 8L92 88H8Z"/>','<path d="M50 6l12 30 32 2-25 20 8 32-27-18-27 18 8-32-25-20 32-2z"/>','<rect x="12" y="12" width="76" height="76" rx="6"/>','<path d="M50 88C10 60 8 30 28 20c12-6 22 2 22 12 0-10 10-18 22-12 20 10 18 40-22 68z"/>','<path d="M50 6l38 44-38 44-38-44z"/>','<path d="M62 8a42 42 0 1 0 28 66A34 34 0 1 1 62 8z"/>','<path d="M38 8h24v30h30v24H62v30H38V62H8V38h30z"/>','<path d="M28 10h44l22 40-22 40H28L6 50z"/>','<path d="M50 6C70 36 82 52 82 66a32 32 0 0 1-64 0c0-14 12-30 32-60z"/>','<path d="M58 4L18 56h26l-8 40 46-56H54z"/>','<path d="M20 8l30 30 30-30 12 12-30 30 30 30-12 12-30-30-30 30L8 80l30-30L8 20z"/>','<path fill-rule="evenodd" d="M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84zm0 22a20 20 0 1 0 0 40a20 20 0 1 0 0-40z"/>','<path d="M50 6l42 30-16 52H24L8 36z"/>','<path d="M50 6l40 40H64v46H36V46H10z"/>','<path d="M8 80l6-52 22 22 14-36 14 36 22-22 6 52z"/>','<path d="M14 86C14 40 40 12 90 10c0 50-28 78-76 76z"/>','<path d="M26 80a18 18 0 0 1-2-36 22 22 0 0 1 42-10 18 18 0 0 1 22 20 14 14 0 0 1-4 26z"/>','<path d="M50 8l42 38h-12v44H20V46H8z"/>','<path d="M50 50L88 28A42 42 0 1 0 88 72z"/>','<path d="M28 12h44l20 24-42 54L8 36z"/>','<path d="M10 50c18-26 48-26 66 0-18 26-48 26-66 0zM76 50l16-16v32z"/>','<circle cx="50" cy="28" r="18"/><circle cx="72" cy="50" r="18"/><circle cx="50" cy="72" r="18"/><circle cx="28" cy="50" r="18"/>','<path d="M66 8v56a16 16 0 1 1-10-15V8z"/>'];
 const lum=c=>{const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 const symInk=ci=>'#17142e';
-const symSVG=ci=>`<svg viewBox="0 0 100 100" fill="${symInk(ci)}">${SYM[ci%20]}</svg>`;
-const badge=p=>`<i style="background:${p.c}">${symSVG(p.ci)}</i>`;
+const symSVG=s=>`<svg viewBox="0 0 100 100" fill="#17142e">${SYM[s%SYM.length]}</svg>`;
+const badge=p=>`<i style="background:${p.c}">${symSVG(p.si)}</i>`;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const TCOL=['#ff6b4a','#5b8cff'];
-const GAMES=['bomb','react','mole','rope','simon','ten','hold','race','wheel','stroop','vote','pairs','duel','shuffle'];
-const MIXED=['duel','shuffle','pairs'];
-const GC={bomb:'#ff6b4a',react:'#3ee6b0',mole:'#7bc950',rope:'#5b8cff',simon:'#ffd23f',ten:'#5b8cff',hold:'#ff7ac8',race:'#5b8cff',wheel:'#ffd23f',stroop:'#ff6b4a',vote:'#ffd23f',pairs:'#3ee6b0',duel:'#ff7ac8',shuffle:'#3ee6b0'};
+const GAMES=['bomb','bomb2','react','mole','rope','relay','simon','eco','ten','hold','race','wheel','stroop','vote','imp','pairs','order','duel','shuffle'];
+const MIXED=['duel','shuffle','pairs','order'];
+const GC={bomb2:'#ff6b4a',relay:'#5b8cff',eco:'#ff7ac8',imp:'#ff6b4a',order:'#ffd23f',bomb:'#ff6b4a',react:'#3ee6b0',mole:'#7bc950',rope:'#5b8cff',simon:'#ffd23f',ten:'#5b8cff',hold:'#ff7ac8',race:'#5b8cff',wheel:'#ffd23f',stroop:'#ff6b4a',vote:'#ffd23f',pairs:'#3ee6b0',duel:'#ff7ac8',shuffle:'#3ee6b0'};
 const D='#17142e';
 const ICON={
 bomb:`<svg viewBox="0 0 48 48"><circle cx="21" cy="29" r="14" fill="#0e0c20"/><circle cx="15.5" cy="23.5" r="4" fill="#fff" opacity=".35"/><rect x="25" y="12" width="9" height="7" rx="2" transform="rotate(40 29.5 15.5)" fill="#5b5490"/><path d="M32 12q4-6 9-4" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="42" cy="7" r="4.5" fill="#ff6b4a"/><circle cx="42" cy="7" r="2" fill="#ffd23f"/></svg>`,
@@ -253,6 +287,11 @@ vote:`<svg viewBox="0 0 48 48"><path d="M8 7h32a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H2
 pairs:`<svg viewBox="0 0 48 48"><rect x="4" y="9" width="19" height="29" rx="5" fill="#3b3470" transform="rotate(-9 13 23)"/><circle cx="13.5" cy="23.5" r="4" fill="#5b8cff" transform="rotate(-9 13 23)"/><rect x="25" y="10" width="19" height="29" rx="5" fill="#3ee6b0" transform="rotate(9 34 24)"/><path d="M34.5 17l2.6 5.4 5.9.6-4.4 4 1.3 5.8-5.4-3-5.4 3 1.3-5.8-4.4-4 5.9-.6z" fill="#fff6e9"/></svg>`,
 duel:`<svg viewBox="0 0 48 48"><rect x="6" y="4" width="36" height="40" rx="8" fill="#0e0c20"/><rect x="9" y="7" width="30" height="16" rx="5" fill="#ff7ac8"/><rect x="9" y="25" width="30" height="16" rx="5" fill="#5b8cff"/><circle cx="24" cy="15" r="4.5" fill="#fff6e9"/><path d="M24 28l5 9h-10z" fill="#fff6e9"/></svg>`,
 shuffle:`<svg viewBox="0 0 48 48"><rect x="3" y="12" width="16" height="27" rx="4" fill="#3ee6b0" transform="rotate(-16 11 25)"/><rect x="16" y="7" width="16" height="27" rx="4" fill="#ffd23f"/><rect x="29" y="12" width="16" height="27" rx="4" fill="#ff6b4a" transform="rotate(16 37 25)"/><circle cx="24" cy="20" r="4" fill="${D}"/><path d="M8 44q16-6 32 0" stroke="#fff6e9" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+eco:`<svg viewBox="0 0 48 48"><rect x="4" y="10" width="13" height="21" rx="3.5" fill="#3b3470" transform="rotate(-12 10 20)"/><rect x="29" y="3" width="13" height="21" rx="3.5" fill="#ff7ac8" transform="rotate(10 35 13)"/><rect x="15" y="25" width="13" height="21" rx="3.5" fill="#ff7ac8" opacity=".55"/><rect x="33" y="28" width="12" height="18" rx="3.5" fill="#3b3470"/><circle cx="35.5" cy="13.5" r="3" fill="${D}"/><circle cx="21.5" cy="35.5" r="3" fill="${D}"/></svg>`,
+order:`<svg viewBox="0 0 48 48"><rect x="4" y="5" width="18" height="17" rx="5" fill="#3ee6b0"/><rect x="26" y="5" width="18" height="17" rx="5" fill="#ffd23f"/><rect x="4" y="26" width="18" height="17" rx="5" fill="#5b8cff"/><rect x="26" y="26" width="18" height="17" rx="5" fill="#ff7ac8"/><g font-family="Tilt Warp,sans-serif" font-size="13" fill="${D}" text-anchor="middle"><text x="13" y="18">3</text><text x="35" y="18">1</text><text x="13" y="39">4</text><text x="35" y="39">2</text></g></svg>`,
+bomb2:`<svg viewBox="0 0 48 48"><circle cx="15" cy="30" r="11" fill="#0e0c20"/><circle cx="11" cy="26" r="3" fill="#fff" opacity=".35"/><circle cx="34" cy="20" r="11" fill="#0e0c20"/><circle cx="30" cy="16" r="3" fill="#fff" opacity=".35"/><path d="M22 23q2-8 8-9" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="42" cy="8" r="4" fill="#ff6b4a"/><circle cx="6" cy="42" r="4" fill="#ff6b4a"/></svg>`,
+relay:`<svg viewBox="0 0 48 48"><circle cx="9" cy="24" r="7" fill="#ff6b4a"/><circle cx="39" cy="24" r="7" fill="#5b8cff"/><rect x="14" y="20" width="20" height="8" rx="4" fill="#ffd23f" transform="rotate(-20 24 24)"/><path d="M18 38h12M26 34l4 4-4 4" stroke="#fff6e9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+imp:`<svg viewBox="0 0 48 48"><path d="M4 18q20-10 40 0v7q-4 10-14 10-4 0-6-5-2 5-6 5-10 0-14-10z" fill="#ff6b4a"/><ellipse cx="15" cy="24" rx="5" ry="3.5" fill="${D}"/><ellipse cx="33" cy="24" rx="5" ry="3.5" fill="${D}"/><text x="24" y="47" text-anchor="middle" font-family="Tilt Warp,sans-serif" font-size="12" fill="#fff6e9">?</text></svg>`,
 surprise:`<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9" fill="#fff6e9" transform="rotate(12 24 24)"/><g fill="${D}" transform="rotate(12 24 24)"><circle cx="16" cy="16" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="32" cy="32" r="3.2"/><circle cx="32" cy="16" r="3.2"/><circle cx="16" cy="32" r="3.2"/></g></svg>`};
 
 /* ================= Estado local ================= */
@@ -294,19 +333,21 @@ function toast(s){const n=$('#net');n.textContent=s;n.style.display=s?'block':'n
 
 /* ================= Son e vibración ================= */
 let AC=null;
-function beep(f=600,d=.08,type='square',v=.08){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-function noise(d=.6){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,2);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.5;s.buffer=b;s.connect(g).connect(AC.destination);s.start()}catch(e){}}
-const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const sndOK=()=>{const m=S.st&&S.st.snd||'all';return m==='all'||(m==='host'&&me.host)};
+addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}},true);
+function beep(f=600,d=.08,type='square',v=.08){if(!sndOK())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function noise(d=.6){if(!sndOK())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,2);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.5;s.buffer=b;s.connect(g).connect(AC.destination);s.start()}catch(e){}}
+const vib=p=>{if(S.st&&S.st.snd==='off')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let wl=null;async function wake(){try{if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 
 /* ================= ANFITRIÓN ================= */
-const H={players:[],teams:false,phase:'lobby',game:null,res:null,cd:null,dirty:false,lastPush:0};
+const H={snd:'all',players:[],teams:false,phase:'lobby',game:null,res:null,cd:null,dirty:false,lastPush:0};
 const pl=id=>H.players.find(p=>p.id===id);
 const pname=id=>pl(id)?.name||'?';
 function seatOf(id){return H.players.findIndex(p=>p.id===id)}
 function hostStart(){
-  H.players=[{id:me.id,name:me.name,score:0,seen:Date.now(),ci:0}];
+  H.players=[{id:me.id,name:me.name,score:0,seen:Date.now(),ci:0,si:0}];
   setInterval(hostTick,40);
   setInterval(()=>{if(H.dirty||Date.now()-H.lastPush>1500)hostPush()},70);
 }
@@ -316,16 +357,23 @@ function hostMsg(m){
     let p=pl(m.id);
     if(!p){if(H.players.length>=MAXP){net.send({t:'full',code:me.code,id:m.id});return}
       let ci=0;while(H.players.some(x=>x.ci===ci))ci++;
-      p={id:m.id,name:String(m.name||'?').slice(0,16),score:0,seen:0,ci};H.players.push(p)}
+      let si=0;while(H.players.some(x=>x.si===si))si++;
+      p={id:m.id,name:String(m.name||'?').slice(0,16),score:0,seen:0,ci,si};H.players.push(p)}
     p.name=String(m.name||p.name).slice(0,16);p.seen=Date.now();push();
   }else if(m.t==='in'){const p=pl(m.id);if(p)p.seen=Date.now();hostInput(m.id,m)}
+  else if(m.t==='pick')applyPick(m.id,m.ci,m.si);
 }
 function push(){H.dirty=true}
+function applyPick(id,ci,si){const p=pl(id);if(!p)return;
+  if(Number.isInteger(ci)&&ci>=0&&ci<COL.length&&!H.players.some(x=>x!==p&&x.ci===ci))p.ci=ci;
+  if(Number.isInteger(si)&&si>=0&&si<SYM.length&&!H.players.some(x=>x!==p&&x.si===si))p.si=si;
+  push()}
+function sfxAll(k){if(H.snd!=='host')return;if(k==='boom')noise(.9);else if(k==='bad')beep(130,.4,'sawtooth');else if(k==='end')[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle',.12),i*140))}
 function teamOf(i){return i%2}
 function hostState(){
   const g=H.game;
   return{t:'st',code:me.code,ph:H.phase,tm:H.teams,
-    pl:H.players.map((p,i)=>({id:p.id,n:p.name,s:p.score,c:COL[p.ci%20],ci:p.ci,tm:teamOf(i)})),
+    pl:H.players.map((p,i)=>({id:p.id,n:p.name,s:p.score,c:COL[p.ci%COL.length],ci:p.ci,si:p.si,tm:teamOf(i)})),snd:H.snd,
     cd:H.cd&&{g:H.cd.g,n:H.cd.n},g:g&&g.id,v:g?g.v:{},c:g?g.c:{},res:H.res};
 }
 function hostPush(){
@@ -366,7 +414,7 @@ function hostStop(){H.game=null;H.phase='lobby';H.cd=null;push()}
 function finish(g,rows,note){
   rows.forEach(r=>{const p=pl(r.id);if(p)p.score+=r.add});
   H.res={g:g.id,note,rows:rows.map(r=>({id:r.id,add:r.add,x:r.x||''})).sort((a,b)=>b.add-a.add)};
-  H.game=null;H.phase='res';push();
+  H.game=null;H.phase='res';sfxAll('end');push();
 }
 function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setZ(g,ph,i,val){const v=g.v[ph];if(!v)return;g.v[ph]={...v,z:v.z.map((x,k)=>k===i?val:x)}}
@@ -375,6 +423,78 @@ const allV=(g,v)=>{g.ids.forEach(id=>g.v[id]=typeof v==='function'?v(id):v)};
 
 /* ---------- Lóxica de cada xogo (no anfitrión) ---------- */
 const GL={
+ eco:{
+  start(g,now){const R=g.ids.length<=6?2:1;g.order=[];for(let r=0;r<R;r++)g.order.push(...shuf([...g.ids]));g.R=R;g.ti=-1;g.pts={};g.ids.forEach(id=>g.pts[id]=0);this.turn(g,now)},
+  turn(g,now){
+    g.ti++;
+    if(g.ti>=g.order.length){const ids=[...g.ids].sort((a,b)=>g.pts[b]-g.pts[a]);finish(g,ids.map((id,i)=>({id,add:Math.max(0,3-i),x:g.pts[id]+' pts'})),{k:'mostPts',n:pname(ids[0])});return}
+    const p=g.order[g.ti],L=g.R===2?(g.ti<g.ids.length?4:6):5;
+    g.p=p;g.seq=[];for(let i=0;i<L;i++){let ph;do{ph=g.ids[Math.floor(Math.random()*g.ids.length)]}while(g.ids.length>1&&ph===g.seq[g.seq.length-1]);g.seq.push(ph)}
+    g.ii=0;g.st='intro';g.t0=now+2000;g.step=650;g.on=null;
+    allV(g,()=>({k:'eco',ph:'intro',p,n:g.ti+1,N:g.order.length}));push();
+  },
+  tick(g,now){
+    if(g.st==='intro'&&now>=g.t0){g.st='show';g.t0=now+300;g.on=null;allV(g,()=>({k:'eco',ph:'show',p:g.p,on:0}));push();return}
+    if(g.st==='show'){const e=now-g.t0;if(e<0)return;const i=Math.floor(e/g.step),lit=i<g.seq.length&&(e%g.step)<g.step*.65?g.seq[i]+':'+i:null;
+      if(i>=g.seq.length){g.st='in';g.tin=now;allV(g,()=>({k:'eco',ph:'in',p:g.p,f:0}));push();return}
+      if(lit!==g.on){g.on=lit;const who=lit&&lit.split(':')[0];allV(g,id=>({k:'eco',ph:'show',p:g.p,on:id===who?1:0,i}));push()}}
+    if(g.st==='in'&&now>g.tin+12000)this.end(g,now,false,null);
+  },
+  end(g,now,ok,bad){g.st='end';g.pts[g.p]+=g.ii+(ok?2:0);if(!ok)sfxAll('bad');
+    allV(g,id=>({k:'eco',ph:ok?'ok':'bad',p:g.p,c:g.ii,L:g.seq.length,w:id===bad?1:0}));push();
+    g.after={at:now+1800,fn:()=>this.turn(g,Date.now())}},
+  input(g,id,m,now){if(m.a!=='tap'||g.st!=='in')return;
+    if(id===g.seq[g.ii]){g.ii++;g.v[id]={k:'eco',ph:'in',p:g.p,f:(g.v[id]&&g.v[id].f||0)+1};if(g.ii>=g.seq.length)this.end(g,now,true,null);else push()}
+    else this.end(g,now,false,id)}},
+ order:{
+  start(g,now){const M=g.ids.length*2,nums=shuf(Array.from({length:M},(_,i)=>i+1));let k=0;g.cards={};
+    g.ids.forEach(ph=>{g.cards[ph]=[{v:nums[k++],d:0},{v:nums[k++],d:0}]});g.M=M;g.nx=1;g.t0=now;g.pen=0;g.e=0;this.views(g);push()},
+  views(g){g.ids.forEach(ph=>g.v[ph]={k:'ord',z:g.cards[ph].map(c=>({v:c.v,d:c.d})),nx:g.nx,e:g.e})},
+  tick(g,now){if(g.after)return;
+    if(g.nx>g.M||now>g.t0+120000){const sec=Math.round((now-g.t0+g.pen)/1000),ok=g.nx>g.M,add=ok?(sec<g.M*1.2?3:sec<g.M*2.4?2:1):0;
+      allV(g,{k:'msg',big:sec+' s',t:ok?'good':'fail',bg:ok?'#3ee6b0':'#ff6b4a'});push();
+      g.after={at:now+2400,fn:()=>finish(g,g.ids.map(id=>({id,add})),{k:'pairsT',n:sec})}}},
+  input(g,id,m,now){if(m.a!=='z'||g.after)return;const c=g.cards[id]&&g.cards[id][+m.z];if(!c||c.d)return;
+    if(c.v===g.nx){c.d=1;g.nx++}else{g.pen+=3000;g.e++;sfxAll('bad')}this.views(g);push()}},
+ bomb2:{
+  start(g,now){const n=g.ids.length,a=Math.floor(Math.random()*n);g.b=[{h:a,d:1,lock:now+300},{h:(a+Math.floor(n/2))%n,d:-1,lock:now+300}];g.t0=now;g.end=now+rnd(15000,30000);this.views(g,now);push()},
+  heat(g,now){return Math.min(3,1+Math.floor((now-g.t0)/(g.end-g.t0)*3))},
+  views(g,now){const hd=this.heat(g,now),n=g.ids.length;g.hl=hd;
+    allV(g,id=>{const i=g.ids.indexOf(id),mine=g.b.filter(b=>b.h===i);if(mine.length)return{k:'bomb',h:hd,d:mine[0].d,b:mine.length};return{k:'idle',nx:g.b.some(b=>(b.h+b.d+n)%n===i)}})},
+  tick(g,now){
+    if(now>=g.end){const losers=new Set(g.b.map(b=>g.ids[b.h]));allV(g,id=>losers.has(id)?{k:'boom'}:{k:'safe'});sfxAll('boom');push();
+      g.after={at:now+2200,fn:()=>finish(g,g.ids.map(id=>({id,add:losers.has(id)?0:1,x:losers.has(id)?'💥':''})),{k:'exploded',n:[...losers].map(pname).join(' + ')})};return}
+    if(this.heat(g,now)!==g.hl){this.views(g,now);push()}},
+  input(g,id,m,now){if(m.a!=='tap')return;const i=g.ids.indexOf(id),n=g.ids.length,b=g.b.find(b=>b.h===i&&now>=b.lock);if(!b)return;
+    b.h=(b.h+b.d+n)%n;b.lock=now+250;this.views(g,now);push()}},
+ relay:{
+  start(g,now){g.team=[[],[]];g.ids.forEach(id=>g.team[teamOf(seatOf(id))].push(id));g.legs=Math.max(g.team[0].length,g.team[1].length);g.per=15;g.leg=[0,0];g.cnt=[0,0];g.t0=now;this.views(g);push()},
+  runner(g,tm){const T=g.team[tm];return T.length?T[g.leg[tm]%T.length]:null},
+  views(g){const tot=g.legs*g.per,p=[0,1].map(tm=>Math.min(100,Math.round((g.leg[tm]*g.per+g.cnt[tm])/tot*100)));g.c.p=p;
+    g.ids.forEach(id=>{const tm=teamOf(seatOf(id)),r=this.runner(g,tm);g.v[id]={k:'relay',tm,act:r===id?1:0,who:r,n:g.per-g.cnt[tm],p}})},
+  tick(g,now){if(g.after)return;
+    if(g.dirty&&now-(g.lv||0)>150){g.lv=now;g.dirty=0;this.views(g);push()}
+    const done=[0,1].filter(tm=>g.leg[tm]>=g.legs);
+    if(done.length||now>g.t0+60000){this.views(g);const w=done.length?done[0]:(g.c.p[0]>=g.c.p[1]?0:1);
+      allV(g,id=>({k:'msg',big:teamOf(seatOf(id))===w?'🏆':'😵',t:'won',tn:w+1,bg:TCOL[w]}));push();
+      g.after={at:now+2200,fn:()=>finish(g,g.ids.map(id=>({id,add:teamOf(seatOf(id))===w?2:0})),{k:'won',n:t('team')+' '+(w+1)})}}},
+  input(g,id,m,now){if(m.a!=='taps'||g.after)return;const tm=teamOf(seatOf(id));if(tm<0||this.runner(g,tm)!==id)return;
+    g.cnt[tm]+=Math.min(30,Math.max(0,+m.n||0));if(g.cnt[tm]>=g.per){g.cnt[tm]=0;g.leg[tm]++;this.views(g);push()}else g.dirty=1}},
+ imp:{
+  start(g,now){g.w=Math.floor(Math.random()*IW.gl.length);g.imp=g.ids[Math.floor(Math.random()*g.ids.length)];g.first=g.ids[Math.floor(Math.random()*g.ids.length)];g.st='word';g.at=now+9000;
+    allV(g,id=>({k:'imp',ph:'word',w:id===g.imp?-1:g.w}));push()},
+  vote(g,now){g.st='vote';g.votes={};g.at=now+30000;allV(g,()=>({k:'ivote',d:0}));push()},
+  tick(g,now){
+    if(g.st==='word'&&now>=g.at){g.st='talk';g.at=now+120000;allV(g,id=>({k:'imp',ph:'talk',w:id===g.imp?-1:g.w,f:g.first}));push()}
+    else if(g.st==='talk'&&now>=g.at)this.vote(g,now);
+    else if(g.st==='vote'&&(Object.keys(g.votes).length>=g.ids.length||now>g.at)){
+      g.st='res';const cnt={};Object.values(g.votes).forEach(p=>cnt[p]=(cnt[p]||0)+1);
+      const max=Math.max(0,...Object.values(cnt)),top=Object.keys(cnt).filter(p=>cnt[p]===max),caught=top.length===1&&top[0]===g.imp;
+      allV(g,()=>({k:'ires',imp:g.imp,caught:caught?1:0,w:g.w}));push();
+      g.after={at:now+5000,fn:()=>finish(g,g.ids.map(id=>({id,add:caught?(id===g.imp?0:2):(id===g.imp?3:0)})),{k:caught?'impCaught':'impWin',n:pname(g.imp)})}}},
+  input(g,id,m,now){
+    if(m.a==='go'&&g.st==='talk'&&id===me.id)this.vote(g,now);
+    if(m.a==='vote'&&g.st==='vote'&&g.votes[id]==null&&pl(m.p)){g.votes[id]=m.p;g.v[id]={k:'ivote',d:1};push()}}},
  duel:{
   start(g,now){g.R=Math.min(16,Math.max(10,g.ids.length));g.r=0;g.pts={};g.cnt={};g.ids.forEach(id=>{g.pts[id]=0;g.cnt[id]=0});this.round(g,now)},
   dark(g){allV(g,()=>({k:'zones',n:2,z:[0,0],r:g.r,R:g.R}))},
@@ -431,7 +551,7 @@ const GL={
   tick(g,now){
     if(now>=g.end){
       const loser=g.ids[g.h];
-      allV(g,id=>id===loser?{k:'boom'}:{k:'safe'});push();
+      allV(g,id=>id===loser?{k:'boom'}:{k:'safe'});sfxAll('boom');push();
       g.after={at:now+2200,fn:()=>finish(g,g.ids.map(id=>({id,add:id===loser?0:1,x:id===loser?'💥':''})),{k:'exploded',n:pname(loser)})};
       return;
     }
@@ -582,7 +702,7 @@ const GL={
  wheel:{
   start(g,now){g.alive=[...g.ids];g.outO=[];g.pos=Math.floor(Math.random()*g.ids.length);g.steps=0;g.pend=[];g.next=now+1800;g.t0=now;
     allV(g,()=>({k:'wheel',on:0,n:g.alive.length}));push()},
-  kill(g,id){if(!g.alive.includes(id))return;g.alive=g.alive.filter(x=>x!==id);g.outO.push(id);g.v[id]={k:'msg',t:'out',bg:'#3b3470'};push()},
+  kill(g,id){if(!g.alive.includes(id))return;g.alive=g.alive.filter(x=>x!==id);g.outO.push(id);g.v[id]={k:'msg',t:'out',bg:'#3b3470'};sfxAll('bad');push()},
   tick(g,now){
     if(g.after)return;
     g.pend=g.pend.filter(s=>{if(now<s.end+450)return true;if(!s.hit)this.kill(g,s.o);return false});
@@ -655,6 +775,7 @@ const GL={
 };
 
 /* ================= CLIENTE ================= */
+function sendPick(o){if(me.host)applyPick(me.id,o.ci,o.si);else net&&net.send({t:'pick',code:me.code,id:me.id,...o})}
 function sendIn(m){
   m.id=me.id;
   if(me.host)hostInput(me.id,m);
@@ -717,29 +838,37 @@ const faces=st=>`<div class="faces">${st.pl.slice(0,14).map(p=>badge(p)).join(''
 function sheetHTML(st){
   if(!S.sheet)return'';
   return`<div class="sheet"><div class="strip"><h3 class="d" style="flex:1">${t('players')} · ${st.pl.length}/${MAXP}</h3><button id="bClose">${t('close')}</button></div>
-    <div class="chips">${st.pl.map((p,i)=>`<span class="chip ${st.tm?'t'+p.tm:''}">${badge(p)}${i+1}. ${esc(p.n)}${p.s?` <em>${p.s}</em>`:''}${me.host&&p.id!==me.id?`<button data-kick="${esc(p.id)}" aria-label="✕">✕</button>`:''}</span>`).join('')}</div></div>`;
+    <div class="chips">${st.pl.map((p,i)=>`<span class="chip ${st.tm?'t'+p.tm:''}">${badge(p)}${i+1}. ${esc(p.n)}${p.s?` <em>${p.s}</em>`:''}${me.host&&p.id!==me.id?`<button data-kick="${esc(p.id)}" aria-label="✕">✕</button>`:''}</span>`).join('')}</div>
+    ${me.host?`<p class="muted" style="margin:0">${t('sound')}</p><div class="snd">${['all','host','off'].map(m=>`<button data-snd="${m}" class="${(st.snd||'all')===m?'on':''}">${t('snd_'+m)}</button>`).join('')}</div><p class="muted" style="margin:0;font-size:12.5px">${t('sndHint')}</p>`:''}</div>`;
+}
+function pickerHTML(st){
+  if(!S.picker)return'';const p=st.pl[myIdx(st)];if(!p)return'';
+  const oth=st.pl.filter(q=>q.id!==me.id),tc=new Set(oth.map(q=>q.ci)),ts=new Set(oth.map(q=>q.si));
+  return`<div class="sheet"><div class="strip"><h3 class="d" style="flex:1">${t('pick')}</h3><button class="prim" id="bPickOk">${t('ok')}</button></div>
+    <p class="muted" style="margin:0">${t('color')}</p><div class="pk">${COL.map((c,i)=>`<button data-ci="${i}" class="${tc.has(i)?'tk':''} ${p.ci===i?'me':''}" style="background:${c}" ${tc.has(i)?'disabled':''} aria-label="${t('color')} ${i+1}"></button>`).join('')}</div>
+    <p class="muted" style="margin:0">${t('symbol')}</p><div class="pk s">${SYM.map((s,i)=>`<button data-si="${i}" class="${ts.has(i)?'tk':''} ${p.si===i?'me':''}" style="background:${p.c}" ${ts.has(i)?'disabled':''} aria-label="${t('symbol')} ${i+1}">${symSVG(i)}</button>`).join('')}</div></div>`;
 }
 function lobbyHTML(st){
   const i=myIdx(st),p=st.pl[i];
   const strip=`<div class="strip">${faces(st)}<button id="bPl">${st.pl.length} ›</button>${me.host?`<span class="tg">${t('teams')}<button class="sw ${st.tm?'on':''}" id="bTeams" aria-pressed="${st.tm}" aria-label="${t('teams')}"></button></span>`:''}</div>`;
   if(me.host)return`<div class="lob">
-      <div class="codebox"><div><small>${t('tellCode')}</small><b>${esc(me.code)}</b></div>${p?`<div class="me" style="background:${p.c};display:grid;place-items:center">${symSVG(p.ci)}</div>`:''}</div>
+      <div class="codebox"><div><small>${t('tellCode')}</small><b>${esc(me.code)}</b></div>${p?`<button class="me" id="bMe" aria-label="${t('pick')}" style="background:${p.c};display:grid;place-items:center">${symSVG(p.si)}</button>`:''}</div>
       ${strip}
       <div class="err">${esc(S.err)}</div>
       <div class="games">${GAMES.map(g=>`<button class="tile" data-g="${g}">${ICON[g]}<span>${t(g)}</span>${MIXED.includes(g)?'<span class="mx">⇄</span>':''}</button>`).join('')}<button class="tile sur" data-g="surprise">${ICON.surprise}<span>${t('surprise')}</span></button></div>
-    </div>${sheetHTML(st)}`;
+    </div>${sheetHTML(st)}${pickerHTML(st)}`;
   return`<div class="lob"><div class="seat">
-    <div class="ident" style="background:${p?p.c:'#555'}">${p?symSVG(p.ci):''}<b>${i+1||'?'}</b></div>
+    <button class="ident" id="bMe" aria-label="${t('pick')}" style="background:${p?p.c:'#555'}">${p?symSVG(p.si):''}<b>${i+1||'?'}</b></button>
     <p class="d" style="font-size:24px">${p?esc(p.n):''}</p>
-    <p class="muted">${t('yours')} · ${t('place')}</p>
+    <p class="muted">${t('yours')} · ${t('pickHint')}<br>${t('place')}</p>
     ${st.tm&&p?`<div class="pill" style="background:${TCOL[p.tm]};color:#fff">${t('team')} ${p.tm+1}</div>`:''}
-  </div>${strip}<p class="muted" style="text-align:center;margin:0">${t('waitHost')}</p></div>${sheetHTML(st)}`;
+  </div>${strip}<p class="muted" style="text-align:center;margin:0">${t('waitHost')}</p></div>${sheetHTML(st)}${pickerHTML(st)}`;
 }
 function cdHTML(st){
   const i=myIdx(st),p=st.pl[i],g=st.cd.g,team=(g==='rope'||(st.tm&&g!=='simon'&&!MIXED.includes(g)))&&p;
   if(MIXED.includes(g)&&p)return`<div class="cdw">
     <div class="d" style="font-size:26px;color:${GC[g]}">${t(g)} · ${st.cd.n}</div>
-    <div class="ident" style="background:${p.c};width:min(34vw,140px)">${symSVG(p.ci)}</div>
+    <div class="ident" style="background:${p.c};width:min(34vw,140px)">${symSVG(p.si)}</div>
     <p class="muted" style="margin:0">${t('yours')}</p>
     <div class="rule"><b>${t('mix')}</b>${t(g+'D')}</div></div>`;
   return`<div class="cdw">
@@ -768,7 +897,7 @@ const popSVG=()=>`<svg class="bomb boom" viewBox="0 0 200 200">${Array.from({len
 function viewHTML(v,st){
   const i=myIdx(st),p=st.pl[i],col=p?p.c:'#555',by=id=>st.pl.find(q=>q.id===id);
   switch(v.k){
-    case 'bomb':return{bg:'#ff6b4a',h:`${svgBomb(v.h)}${H2(t('pass'))}<p>${v.d<0?'⟲':'⟳'}</p>`};
+    case 'bomb':return{bg:'#ff6b4a',h:`${svgBomb(v.h)}${v.b>1?'<p class="d" style="font-size:44px">×2</p>':''}${H2(t('pass'))}<p>${v.d<0?'⟲':'⟳'}</p>`};
     case 'idle':return{bg:v.nx?'#ffd23f':'#2e2858',lt:v.nx,h:`<div class="d xl" style="color:${v.nx?D:col}">${i+1}</div><p>${v.nx?t('nextOne'):t('careful')}</p>`};
     case 'boom':return{bg:'#0e0c20',h:svgBoom()};
     case 'safe':return{bg:'#3ee6b0',lt:1,h:H2(t('safe'))};
@@ -791,7 +920,7 @@ function viewHTML(v,st){
     case 'zones':{
       const cells=v.z.map((z,k)=>{const q=z&&by(z.p);if(!q)return`<div class="zn off" data-z="${k}"></div>`;
         const done=z.o||z.w;const mark=z.o?z.o+'º':z.w===1?'✓':z.w===2?'✕':'';
-        return`<div class="zn ${done?'done':'pop'}" data-z="${k}" style="background:${q.c}">${symSVG(q.ci)}${mark?`<b class="ord">${mark}</b>`:''}</div>`}).join('');
+        return`<div class="zn ${done?'done':'pop'}" data-z="${k}" style="background:${q.c}">${symSVG(q.si)}${mark?`<b class="ord">${mark}</b>`:''}</div>`}).join('');
       return{bg:'#0e0c20',h:`<div class="zones z${v.n}">${cells}</div><div class="zinfo">${t('round')} ${v.r}/${v.R}</div>${v.w?`<div class="zmsg">${H2(t('ready'))}</div>`:''}`};
     }
     case 'hold':{
@@ -800,7 +929,7 @@ function viewHTML(v,st){
     }
     case 'pop':return{bg:'#0e0c20',h:popSVG()};
     case 'race':{
-      const r=st.c.r||{},lanes=st.pl.filter(q=>r[q.id]!=null).map(q=>`<div class="lane ${q.id===me.id?'me':''}"><i style="left:${r[q.id]}%;background:${q.c}">${symSVG(q.ci)}</i></div>`).join('');
+      const r=st.c.r||{},lanes=st.pl.filter(q=>r[q.id]!=null).map(q=>`<div class="lane ${q.id===me.id?'me':''}"><i style="left:${r[q.id]}%;background:${q.c}">${symSVG(q.si)}</i></div>`).join('');
       return{bg:'#5b8cff',h:`<div class="corner"><span>${v.rk}º</span><span>${v.p}%</span></div>${H2(v.f?t('goal'):t('tap'),'xl')}<div class="track">${lanes}</div>`,key:'race'+JSON.stringify(v)+JSON.stringify(r)};
     }
     case 'wheel':return v.on?{bg:'#ffd23f',lt:1,h:`<div class="corner"><span>${t('alive',{n:v.n})}</span></div><div class="ring" style="box-shadow:0 0 0 14px #fff6e9,0 0 60px 30px #fff6e9aa;background:${col}"><div class="d" style="font-size:min(24vw,100px);color:#17142e">${i+1}</div></div>${H2(t('tap'))}`}
@@ -817,9 +946,29 @@ function viewHTML(v,st){
     case 'vres':{
       const ws=v.w.map(by).filter(Boolean);
       return{bg:v.ok?'#3ee6b0':'#2e2858',lt:v.ok,h:`<div class="q" style="font-size:20px">${esc((Q[LANG]||Q.gl)[v.q])}</div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${ws.map(q=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="ident" style="width:min(30vw,120px);border-radius:26px;background:${q.c}">${symSVG(q.ci)}</div><b class="d" style="font-size:22px">${esc(q.n)}</b></div>`).join('')}</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${ws.map(q=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="ident" style="width:min(30vw,120px);border-radius:26px;background:${q.c}">${symSVG(q.si)}</div><b class="d" style="font-size:22px">${esc(q.n)}</b></div>`).join('')}</div>
         <p>${t('votes',{n:v.c})}</p><p>${v.ok?t('withMaj'):t('notMaj')}</p>`};
     }
+    case 'eco':{const q=by(v.p),qc=q?q.c:'#555',qs=q?symSVG(q.si):'',qn=q?esc(q.n):'';
+      if(v.ph==='intro')return{bg:qc,lt:1,h:`<div class="corner"><span>${v.n}/${v.N}</span></div><div class="ident" style="background:${qc};width:min(40vw,160px);box-shadow:0 0 0 6px #17142e">${qs}</div>${H2(t('ecoTurn',{n:qn}))}`};
+      if(v.ph==='show')return v.on?{bg:qc,lt:1,h:`<div style="width:min(50vw,200px)">${qs}</div>`}:{bg:'#0e0c20',h:`<div style="width:56px;opacity:.25">${q?`<svg viewBox="0 0 100 100" fill="${qc}">${SYM[q.si%SYM.length]}</svg>`:''}</div><p class="muted">${t('watch')}</p>`};
+      if(v.ph==='in')return{bg:'#2e2858',cls:v.f?'flash':'',h:`<div style="width:72px;height:72px;border-radius:22px;background:${qc};display:grid;place-items:center"><div style="width:70%">${qs}</div></div>${H2(t('ecoRepeat',{n:qn}))}`};
+      if(v.ph==='ok')return{bg:'#3ee6b0',lt:1,h:`${H2(t('ecoDone'))}<p class="d" style="font-size:32px">${v.c}/${v.L}</p>`};
+      return{bg:v.w?'#ff6b4a':'#2e2858',h:`${H2(v.w?'✕':t('ecoFail'))}<p class="d" style="font-size:32px">${v.c}/${v.L}</p>`};}
+    case 'ord':{
+      const cells=v.z.map((z,k)=>`<div class="zn ${z.d?'done':''}" data-z="${k}" style="background:${z.d?'#3b3470':'#ffd23f'}"><span class="ordn" style="${z.d?'color:#fff6e9;opacity:.35':''}">${z.v}</span></div>`).join('');
+      return{bg:'#0e0c20',h:`<div class="zones z2">${cells}</div><div class="zinfo">${t('nextN',{n:v.nx})}${v.e?` · +${v.e*3} s`:''}</div>`};}
+    case 'relay':{const w=by(v.who),bars=`<div class="bars">${[0,1].map(k=>`<div class="bar2"><i style="width:${v.p[k]}%;background:${k===v.tm?'#fff6e9':TCOL[k]}"></i></div>`).join('')}</div>`;
+      return v.act?{bg:TCOL[v.tm],h:`<div class="corner"><span>${t('team')} ${v.tm+1}</span></div>${H2(t('tap'),'xl')}<p>${t('yourGo')} · ${t('runLeft',{n:v.n})}</p>${bars}`}
+        :{bg:'#2e2858',h:`<div class="corner"><span style="color:${TCOL[v.tm]}">${t('team')} ${v.tm+1}</span></div>${w?badge(w).replace('<i ','<i class="vbig" '):''}<p>${t('runWho',{n:w?esc(w.n):'?'})}</p>${bars}`};}
+    case 'imp':{const word=v.w<0?'':(IW[LANG]||IW.gl)[v.w];
+      const top=v.w<0?`${H2(t('impYou'))}<p>${t('impHint')}</p>`:`<p>${t('impWord')}</p><h2 class="xl" style="font-size:min(15vw,72px)">${esc(word)}</h2>`;
+      if(v.ph==='word')return{bg:v.w<0?'#ff6b4a':'#5b8cff',h:top};
+      const f=by(v.f);return{bg:'#2e2858',h:`${top}<p class="muted">${t('impStart',{n:f?esc(f.n):'?'})}</p>${me.host?`<button class="prim" id="bGo">${t('impVote')}</button>`:''}`};}
+    case 'ivote':{const n=st.pl.length,cols=n<=6?2:n<=12?3:4;
+      return{bg:'#ff6b4a',h:`<div class="q">${t('impQ')}</div>${v.d?`<p>${t('voted')}</p>`:`<div class="votes" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.pl.map(q=>`<button class="vb" data-p="${esc(q.id)}">${badge(q)}<span>${esc(q.n)}</span></button>`).join('')}</div>`}`};}
+    case 'ires':{const q=by(v.imp);
+      return{bg:v.caught?'#3ee6b0':'#ff6b4a',lt:v.caught,h:`${q?`<div class="ident" style="width:min(30vw,120px);border-radius:26px;background:${q.c}">${symSVG(q.si)}</div>`:''}${H2(t(v.caught?'impCaught':'impWin',{n:q?esc(q.n):'?'}))}<p>${t('wordWas',{n:esc((IW[LANG]||IW.gl)[v.w])})}</p>`};}
     case 'stroop':{
       const fb=v.fb===1?'#3ee6b0':v.fb===2?'#ff6b4a':'transparent';
       return{bg:'#0e0c20',h:`<div class="corner"><span>${v.r}/${v.R}</span><span>${v.s}</span></div><div style="border:6px solid ${fb};border-radius:28px;padding:22px 18px;max-width:94%"><div class="word" style="color:${INK[v.c]}">${W[LANG][v.w]}</div></div><p class="muted">${t('stroopTip')}</p>`};
@@ -876,6 +1025,10 @@ function sounds(v,prevK){
   if(v.k==='si'&&v.ph==='good')beep(990,.12,'sine',.12);
   if(v.k==='wheel'&&v.on){beep(880,.08,'sine',.14);vib(40)}
   if(v.k==='stroop')beep(520,.03,'sine',.05);
+  if(v.k==='eco'&&v.ph==='show'&&v.on)beep(400+(v.i||0)*60,.22,'sine',.15);
+  if(v.k==='eco'&&v.ph==='intro')beep(700,.08,'triangle',.1);
+  if(v.k==='eco'&&v.ph==='bad')beep(130,.4,'sawtooth');
+  if(v.k==='eco'&&v.ph==='ok')beep(990,.15,'sine',.12);
 }
 
 /* ---------- Toques ---------- */
@@ -902,6 +1055,9 @@ main.addEventListener('pointerdown',e=>{
       else if(!(S.lastLit&&S.wsid===S.lastLit.sid&&now-S.lastLit.off<300)){sendIn({a:'bad'});beep(140,.3,'sawtooth')}
       break}
     case 'stroop':if(S.ssid!==v.sid){S.ssid=v.sid;sendIn({a:'tap',sid:v.sid})}break;
+    case 'eco':if(v.ph==='in'){sendIn({a:'tap'});beep(660,.1,'sine',.12);const pd=$('#pad');if(pd){pd.classList.remove('flash');void pd.offsetWidth;pd.classList.add('flash')}}break;
+    case 'ord':{const el=e.target.closest('[data-z]');if(!el)break;const k=+el.dataset.z,z=v.z[k];if(!z||z.d)break;sendIn({a:'z',z:k});beep(980,.04);vib(15);break}
+    case 'relay':if(v.act){S.taps++;const pd=$('#pad');if(pd){pd.style.transform='scale(.985)';setTimeout(()=>pd.style.transform='',60)}}break;
   }
 });
 function release(){
@@ -922,9 +1078,15 @@ main.addEventListener('click',e=>{
     return;
   }
   if(b.dataset.g){chooseGame(b.dataset.g==='surprise'?GAMES[Math.floor(Math.random()*GAMES.length)]:b.dataset.g);return}
-  if(b.dataset.p){const st=S.st,v=st&&st.v[me.id];if(v&&v.k==='vote'&&!v.d){sendIn({a:'vote',p:b.dataset.p});b.style.outline='3px solid #17142e'}return}
+  if(b.dataset.p){const st=S.st,v=st&&st.v[me.id];if(v&&(v.k==='vote'||v.k==='ivote')&&!v.d){sendIn({a:'vote',p:b.dataset.p});b.style.outline='3px solid #17142e'}return}
   if(b.dataset.kick){H.players=H.players.filter(p=>p.id!==b.dataset.kick);push();return}
   if(b.id==='bPl'){S.sheet=1;render();return}
+  if(b.id==='bGo'){sendIn({a:'go'});return}
+  if(b.id==='bMe'){S.picker=1;render();return}
+  if(b.id==='bPickOk'){S.picker=0;render();return}
+  if(b.dataset.ci!=null){sendPick({ci:+b.dataset.ci});return}
+  if(b.dataset.si!=null){sendPick({si:+b.dataset.si});return}
+  if(b.dataset.snd){H.snd=b.dataset.snd;push();return}
   if(b.id==='bClose'){S.sheet=0;render();return}
   if(b.id==='bTeams'){H.teams=!H.teams;push();return}
   if(b.id==='bNext'){H.phase='lobby';H.res=null;push();return}
