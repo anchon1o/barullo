@@ -63,6 +63,10 @@ button.ident{padding:0;min-height:0}
 .snd{display:flex;gap:6px}.snd button{flex:1;min-height:38px;font-size:13px;padding:4px;box-shadow:0 3px 0 var(--dk)}.snd button.on{background:var(--mi);color:var(--bg)}
 .ordn{font-family:"Tilt Warp",sans-serif;font-size:min(22vw,100px);color:#17142e}
 i.vbig{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:440px}
+.bq{aspect-ratio:1;min-height:0;padding:4px;font-size:12.5px;line-height:1.12;border-radius:14px;font-weight:800;box-shadow:0 3px 0 var(--dk);overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+.bq.on{color:#17142e}
+.bann{background:#ffd23f;color:#17142e;border-radius:16px;padding:8px 14px;font-family:"Tilt Warp",sans-serif;font-size:22px}
 .bars{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px}
 .bar2{height:18px;border-radius:99px;background:#0003;overflow:hidden}.bar2 i{display:block;height:100%;border-radius:99px}
 </style>
@@ -273,6 +277,17 @@ eu:[["Hondartza","Mendia"],["Kafea","Tea"],["Katua","Txakurra"],["Goiza","Gaua"]
 let DEV={vol:80,vib:1,awake:1,calm:0};try{Object.assign(DEV,JSON.parse(localStorage.getItem('barullo-dev')||'{}'))}catch(e){}
 const saveDev=()=>{try{localStorage.setItem('barullo-dev',JSON.stringify(DEV))}catch(e){};document.documentElement.classList.toggle('calm',!!DEV.calm)};
 document.documentElement.classList.toggle('calm',!!DEV.calm);
+const T5={
+gl:{bingo:"Bingo da estrada",bingoD:"Para viaxes. Cada quen ten un cartón con cousas que se poden ver pola ventá. Márcaas cando as vexas: cada liña puntúa e quen complete o cartón gaña. Sen trampas!",lineBy:"{n}: LIÑA!",bingoBy:"{n}: BINGO!",lines:"Liñas: {n}",trip:"Modo viaxe",tripHint:"Para autobús ou coche: Sorpresa e Maratón só usan xogos que non precisan mesa.",on:"Si",off:"Non"},
+es:{bingo:"Bingo de carretera",bingoD:"Para viajes. Cada uno tiene un cartón con cosas que se pueden ver por la ventanilla. Márcalas cuando las veas: cada línea puntúa y quien complete el cartón gana. ¡Sin trampas!",lineBy:"{n}: ¡LÍNEA!",bingoBy:"{n}: ¡BINGO!",lines:"Líneas: {n}",trip:"Modo viaje",tripHint:"Para autobús o coche: Sorpresa y Maratón solo usan juegos que no necesitan mesa.",on:"Sí",off:"No"},
+ca:{bingo:"Bingo de carretera",bingoD:"Per a viatges. Cadascú té un cartró amb coses que es poden veure per la finestra. Marca-les quan les vegis: cada línia puntua i qui completi el cartró guanya. Sense trampes!",lineBy:"{n}: LÍNIA!",bingoBy:"{n}: BINGO!",lines:"Línies: {n}",trip:"Mode viatge",tripHint:"Per a autobús o cotxe: Sorpresa i Marató només fan servir jocs que no necessiten taula.",on:"Sí",off:"No"},
+eu:{bingo:"Errepideko bingoa",bingoD:"Bidaietarako. Bakoitzak kartoi bat du leihotik ikus daitezkeen gauzekin. Markatu ikusten dituzunean: lerro bakoitzak puntua ematen du eta kartoia betetzen duenak irabazten du. Tranparik gabe!",lineBy:"{n}: LERROA!",bingoBy:"{n}: BINGO!",lines:"Lerroak: {n}",trip:"Bidaia modua",tripHint:"Autobuserako edo autorako: Ezustekoak eta Maratoiak mahairik behar ez duten jolasak bakarrik erabiltzen dituzte.",on:"Bai",off:"Ez"}};
+for(const l in T5)Object.assign(T[l],T5[l]);
+const BI={
+gl:["vaca","cabalo","can","ovella","coche vermello","coche amarelo","camión","moto","bicicleta","autobús","tractor","caravana","ambulancia","policía","gasolineira","rotonda","ponte","túnel","igrexa","castelo","muíño eólico","río","encoro","mar","monte con neve","avión no ceo","paxaro grande","semáforo vermello","sinal de STOP","radar","peaxe","área de servizo","alguén saudando","matrícula con 7","coche branco","grúa","tren","horta","cartel de hotel","furgoneta"],
+es:["vaca","caballo","perro","oveja","coche rojo","coche amarillo","camión","moto","bicicleta","autobús","tractor","caravana","ambulancia","policía","gasolinera","rotonda","puente","túnel","iglesia","castillo","aerogenerador","río","embalse","mar","monte con nieve","avión en el cielo","pájaro grande","semáforo rojo","señal de STOP","radar","peaje","área de servicio","alguien saludando","matrícula con 7","coche blanco","grúa","tren","huerta","cartel de hotel","furgoneta"],
+ca:["vaca","cavall","gos","ovella","cotxe vermell","cotxe groc","camió","moto","bicicleta","autobús","tractor","caravana","ambulància","policia","benzinera","rotonda","pont","túnel","església","castell","aerogenerador","riu","pantà","mar","muntanya nevada","avió al cel","ocell gran","semàfor vermell","senyal d'STOP","radar","peatge","àrea de servei","algú saludant","matrícula amb 7","cotxe blanc","grua","tren","hort","cartell d'hotel","furgoneta"],
+eu:["behia","zaldia","txakurra","ardia","auto gorria","auto horia","kamioia","motoa","bizikleta","autobusa","traktorea","karabana","anbulantzia","polizia","gasolindegia","biribilgunea","zubia","tunela","eliza","gaztelua","aerosorgailua","ibaia","urtegia","itsasoa","mendi elurtua","hegazkina zeruan","txori handia","semaforo gorria","STOP seinalea","radarra","ordainlekua","zerbitzugunea","norbait agurka","7 duen matrikula","auto zuria","garabia","trena","baratzea","hotel-kartela","furgoneta"]};
 const IW={
 gl:["praia","hospital","aeroporto","biblioteca","circo","cine","supermercado","igrexa","ximnasio","zoo","pizza","polbo","paraugas","guitarra","bicicleta","vaca","castelo","volcán","dentista","voda","submarino","museo","tren","neve"],
 es:["playa","hospital","aeropuerto","biblioteca","circo","cine","supermercado","iglesia","gimnasio","zoo","pizza","pulpo","paraguas","guitarra","bicicleta","vaca","castillo","volcán","dentista","boda","submarino","museo","tren","nieve"],
@@ -308,9 +323,10 @@ const badge=p=>`<i style="background:${p.c}">${symSVG(p.si)}</i>`;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const TCOL=['#ff6b4a','#5b8cff'];
-const GAMES=['bomb','bomb2','react','mole','rope','relay','simon','eco','ten','hold','race','light','wheel','stroop','vote','min','imp','pairs','order','duel','shuffle'];
+const GAMES=['bomb','bomb2','react','mole','rope','relay','simon','eco','ten','hold','race','light','wheel','stroop','vote','min','bingo','imp','pairs','order','duel','shuffle'];
 const MIXED=['duel','shuffle','pairs','order'];
-const GC={light:'#3ee6b0',min:'#ff7ac8',mar:'#ffd23f',bomb2:'#ff6b4a',relay:'#5b8cff',eco:'#ff7ac8',imp:'#ff6b4a',order:'#ffd23f',bomb:'#ff6b4a',react:'#3ee6b0',mole:'#7bc950',rope:'#5b8cff',simon:'#ffd23f',ten:'#5b8cff',hold:'#ff7ac8',race:'#5b8cff',wheel:'#ffd23f',stroop:'#ff6b4a',vote:'#ffd23f',pairs:'#3ee6b0',duel:'#ff7ac8',shuffle:'#3ee6b0'};
+const TRIP=['react','mole','ten','hold','race','light','stroop','vote','min','bingo','imp'];
+const GC={bingo:'#ffd23f',light:'#3ee6b0',min:'#ff7ac8',mar:'#ffd23f',bomb2:'#ff6b4a',relay:'#5b8cff',eco:'#ff7ac8',imp:'#ff6b4a',order:'#ffd23f',bomb:'#ff6b4a',react:'#3ee6b0',mole:'#7bc950',rope:'#5b8cff',simon:'#ffd23f',ten:'#5b8cff',hold:'#ff7ac8',race:'#5b8cff',wheel:'#ffd23f',stroop:'#ff6b4a',vote:'#ffd23f',pairs:'#3ee6b0',duel:'#ff7ac8',shuffle:'#3ee6b0'};
 const D='#17142e';
 const ICON={
 bomb:`<svg viewBox="0 0 48 48"><circle cx="21" cy="29" r="14" fill="#0e0c20"/><circle cx="15.5" cy="23.5" r="4" fill="#fff" opacity=".35"/><rect x="25" y="12" width="9" height="7" rx="2" transform="rotate(40 29.5 15.5)" fill="#5b5490"/><path d="M32 12q4-6 9-4" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="42" cy="7" r="4.5" fill="#ff6b4a"/><circle cx="42" cy="7" r="2" fill="#ffd23f"/></svg>`,
@@ -334,6 +350,7 @@ relay:`<svg viewBox="0 0 48 48"><circle cx="9" cy="24" r="7" fill="#ff6b4a"/><ci
 imp:`<svg viewBox="0 0 48 48"><path d="M4 18q20-10 40 0v7q-4 10-14 10-4 0-6-5-2 5-6 5-10 0-14-10z" fill="#ff6b4a"/><ellipse cx="15" cy="24" rx="5" ry="3.5" fill="${D}"/><ellipse cx="33" cy="24" rx="5" ry="3.5" fill="${D}"/><text x="24" y="47" text-anchor="middle" font-family="Tilt Warp,sans-serif" font-size="12" fill="#fff6e9">?</text></svg>`,
 light:`<svg viewBox="0 0 48 48"><rect x="14" y="3" width="20" height="42" rx="10" fill="#0e0c20"/><circle cx="24" cy="13" r="5.5" fill="#ff6b4a" opacity=".45"/><circle cx="24" cy="24" r="5.5" fill="#ffd23f" opacity=".45"/><circle cx="24" cy="35" r="5.5" fill="#3ee6b0"/><path d="M6 12h6M6 24h6M36 12h6M36 24h6" stroke="#5b5490" stroke-width="3" stroke-linecap="round"/></svg>`,
 min:`<svg viewBox="0 0 48 48"><circle cx="11" cy="16" r="6" fill="#5b8cff"/><circle cx="24" cy="14" r="6" fill="#5b8cff"/><circle cx="17" cy="28" r="6" fill="#5b8cff"/><circle cx="30" cy="27" r="6" fill="#5b8cff"/><circle cx="39" cy="38" r="7" fill="#ff7ac8"/><path d="M4 44h28" stroke="#3b3470" stroke-width="3" stroke-linecap="round"/></svg>`,
+bingo:`<svg viewBox="0 0 48 48"><rect x="5" y="4" width="38" height="34" rx="7" fill="#fff6e9"/><g fill="#3b3470"><circle cx="15" cy="13" r="4"/><circle cx="33" cy="13" r="4"/><circle cx="24" cy="21" r="4"/><circle cx="15" cy="29" r="4"/></g><g fill="#ff6b4a"><circle cx="24" cy="13" r="4.5"/><circle cx="15" cy="21" r="4.5"/><circle cx="33" cy="21" r="4.5"/><circle cx="24" cy="29" r="4.5"/><circle cx="33" cy="29" r="4.5"/></g><circle cx="14" cy="43" r="4" fill="#5b8cff"/><circle cx="34" cy="43" r="4" fill="#5b8cff"/></svg>`,
 surprise:`<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9" fill="#fff6e9" transform="rotate(12 24 24)"/><g fill="${D}" transform="rotate(12 24 24)"><circle cx="16" cy="16" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="32" cy="32" r="3.2"/><circle cx="32" cy="16" r="3.2"/><circle cx="16" cy="32" r="3.2"/></g></svg>`};
 
 /* ================= Estado local ================= */
@@ -384,7 +401,7 @@ let wl=null;async function wake(){if(!DEV.awake)return;try{if(!wl&&navigator.wak
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 
 /* ================= ANFITRIÓN ================= */
-const H={cfg:{rate:1,len:1,score:'o',rS:null,rC:null},mar:null,snd:'all',players:[],teams:false,phase:'lobby',game:null,res:null,cd:null,dirty:false,lastPush:0};
+const H={cfg:{rate:1,len:1,score:'o',rS:null,rC:null,trip:0},mar:null,snd:'all',players:[],teams:false,phase:'lobby',game:null,res:null,cd:null,dirty:false,lastPush:0};
 const pl=id=>H.players.find(p=>p.id===id);
 const pname=id=>pl(id)?.name||'?';
 function seatOf(id){return H.players.findIndex(p=>p.id===id)}
@@ -428,7 +445,7 @@ let VTr=Date.now(),VTv=Date.now();
 function VT(){const n=Date.now();VTv+=(n-VTr)*H.cfg.rate;VTr=n;return VTv}
 const L=n=>Math.max(1,Math.round(n*H.cfg.len));
 const playIds=()=>H.players.filter(p=>p.id!==H.cfg.rS&&p.id!==H.cfg.rC).map(p=>p.id);
-function marNext(){const ok=GAMES.filter(x=>x!=='imp');H.mar.left--;chooseGame(ok[Math.floor(Math.random()*ok.length)])}
+function marNext(){const ok=(H.cfg.trip?TRIP:GAMES).filter(x=>x!=='imp');H.mar.left--;chooseGame(ok[Math.floor(Math.random()*ok.length)])}
 function hostTick(){
   const now=Date.now();
   const before=H.players.length;
@@ -477,6 +494,20 @@ const allV=(g,v)=>{g.ids.forEach(id=>g.v[id]=typeof v==='function'?v(id):v)};
 
 /* ---------- Lóxica de cada xogo (no anfitrión) ---------- */
 const GL={
+ bingo:{
+  start(g,now){const N=BI.gl.length;g.cards={};g.mk={};g.ln={};g.best={};g.pts={};
+    g.ids.forEach(id=>{g.cards[id]=shuf([...Array(N).keys()]).slice(0,16);g.mk[id]=Array(16).fill(0);g.ln[id]=0;g.best[id]=0;g.pts[id]=0});
+    g.t0=now;g.endAt=now+600000*H.cfg.len;g.ann=null;this.views(g);push()},
+  lines(m){const ls=[];for(let r=0;r<4;r++)ls.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)ls.push([0,1,2,3].map(r=>r*4+c));ls.push([0,5,10,15],[3,6,9,12]);return ls.filter(l=>l.every(i=>m[i])).length},
+  views(g){g.ids.forEach(id=>g.v[id]={k:'bingo',z:g.cards[id].map((it,i)=>({i:it,m:g.mk[id][i]})),ln:g.ln[id],an:g.ann})},
+  tick(g,now){if(g.after)return;const done=g.ids.find(id=>g.mk[id].every(x=>x));
+    if(done||now>g.endAt){const cnt=id=>g.mk[id].reduce((a,b)=>a+b,0),ids=[...g.ids].sort((a,b)=>(g.pts[b]-g.pts[a])||(cnt(b)-cnt(a)));
+      allV(g,id=>({k:'msg',big:done?'BINGO!':g.pts[id]+'',sub:done?pname(done):'',bg:'#ffd23f'}));sfxAll('end');push();
+      g.after={at:now+3000,fn:()=>finish(g,ids.map(id=>({id,add:g.pts[id],x:t('lines',{n:g.best[id]})})),done?{k:'bingoBy',n:pname(done)}:{k:'mostPts',n:pname(ids[0])})}}},
+  input(g,id,m,now){if(m.a!=='bg'||g.after||!g.mk[id])return;const i=+m.i;if(!(i>=0&&i<16))return;
+    g.mk[id][i]=g.mk[id][i]?0:1;const ln=this.lines(g.mk[id]);g.ln[id]=ln;
+    if(ln>g.best[id]){const full=g.mk[id].every(x=>x);g.pts[id]+=ln-g.best[id]+(full?5:0);g.best[id]=ln;g.ann={p:id,k:full?'bingoBy':'lineBy',s:(g.ann?g.ann.s:0)+1}}
+    this.views(g);push()}},
  light:{
   start(g,now){g.goal=L(40);g.n={};g.fin=[];g.bk={};g.ids.forEach(id=>g.n[id]=0);g.col='g';g.next=now+rnd(1500,3500);g.t0=now;g.endAt=now+60000*H.cfg.len;this.views(g);push()},
   views(g){g.c.r={};g.ids.forEach(id=>g.c.r[id]=Math.min(100,Math.round(g.n[id]/g.goal*100)));allV(g,id=>({k:'light',c:g.col,p:g.c.r[id],f:g.fin.includes(id)?1:0,bk:g.bk[id]||0}))},
@@ -922,6 +953,8 @@ function cfgHTML(st){
   return`<div class="sheet"><div class="strip"><h3 class="d" style="flex:1">${t('settings')}</h3><button class="prim" id="bCfgOk">${t('ok')}</button></div><div class="cfg">
     <div class="r"><label>${t('sound')}</label><div class="snd">${['all','host','off'].map(m=>`<button data-snd="${m}" class="${(st.snd||'all')===m?'on':''}">${t('snd_'+m)}</button>`).join('')}</div></div>
     <p class="hint">${t('sndHint')}</p>
+    <div class="r"><label>${t('trip')}</label>${seg('trip',[[1,'on'],[0,'off']])}</div>
+    <p class="hint">${t('tripHint')}</p>
     <div class="r"><label>${t('speed')}</label>${seg('rate',[[0.75,'sp_s'],[1,'sp_n'],[1.3,'sp_f']])}</div>
     <div class="r"><label>${t('length')}</label>${seg('len',[[0.6,'ln_s'],[1,'ln_n'],[1.5,'ln_l']])}</div>
     <div class="r"><label>${t('scoring')}</label>${seg('score',[['o','sc_o'],['e','sc_e']])}</div>
@@ -952,7 +985,7 @@ function lobbyHTML(st){
       <div class="codebox"><div><small>${t('tellCode')}</small><b>${esc(me.code)}</b></div>${p?`<button class="me" id="bMe" aria-label="${t('pick')}" style="background:${p.c};display:grid;place-items:center">${symSVG(p.si)}</button>`:''}</div>
       ${strip}
       <div class="err">${esc(S.err)}</div>
-      <div class="games">${GAMES.map(g=>`<button class="tile" data-g="${g}">${ICON[g]}<span>${t(g)}</span>${MIXED.includes(g)?'<span class="mx">⇄</span>':''}</button>`).join('')}<button class="tile sur" data-g="surprise">${ICON.surprise}<span>${t('surprise')}</span></button></div>
+      <div class="games">${GAMES.map(g=>`<button class="tile" data-g="${g}" style="${st.cfg&&st.cfg.trip&&!TRIP.includes(g)?'opacity:.3':''}">${ICON[g]}<span>${t(g)}</span>${MIXED.includes(g)?'<span class="mx">⇄</span>':''}</button>`).join('')}<button class="tile sur" data-g="surprise">${ICON.surprise}<span>${t('surprise')}</span></button></div>
     </div>${sheetHTML(st)}${pickerHTML(st)}${cfgHTML(st)}`;
   return`<div class="lob"><div class="seat">
     <button class="ident" id="bMe" aria-label="${t('pick')}" style="background:${p?p.c:'#555'}">${p?symSVG(p.si):''}<b>${i+1||'?'}</b></button>
@@ -1067,6 +1100,10 @@ function viewHTML(v,st){
       return{bg:'#ff6b4a',h:`<div class="q">${t('impQ')}</div>${v.d?`<p>${t('voted')}</p>`:`<div class="votes" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${st.pl.map(q=>`<button class="vb" data-p="${esc(q.id)}">${badge(q)}<span>${esc(q.n)}</span></button>`).join('')}</div>`}`};}
     case 'ires':{const q=by(v.imp);
       return{bg:v.caught?'#3ee6b0':'#ff6b4a',lt:v.caught,h:`${q?`<div class="ident" style="width:min(30vw,120px);border-radius:26px;background:${q.c}">${symSVG(q.si)}</div>`:''}${H2(t(v.caught?'impCaught':'impWin',{n:q?esc(q.n):'?'}))}<p>${t('wordWas',{n:esc((IW[LANG]||IW.gl)[v.w])})}</p>`};}
+    case 'bingo':{const me2=st.pl[i],mc=me2?me2.c:'#3ee6b0',items=BI[LANG]||BI.gl;
+      if(v.an&&v.an.s!==S.annS){S.annS=v.an.s;S.annU=performance.now()+3000;beep(990,.2,'triangle',.12);setTimeout(()=>{lastPlayKey='';render()},3100)}
+      const ban=v.an&&performance.now()<(S.annU||0)?`<div class="bann">${t(v.an.k,{n:esc((by(v.an.p)||{}).n||'?')})}</div>`:'';
+      return{bg:'#2e2858',key:'bingo'+JSON.stringify(v)+ban,h:`<div class="corner"><span>${t('lines',{n:v.ln})}</span></div>${ban}<div class="bgrid">${v.z.map((z,k)=>`<button class="bq ${z.m?'on':''}" data-bq="${k}" style="${z.m?`background:${mc}`:''}">${esc(items[z.i])}</button>`).join('')}</div>`};}
     case 'light':{const r=st.c.r||{},lanes=st.pl.filter(q=>r[q.id]!=null).map(q=>`<div class="lane ${q.id===me.id?'me':''}"><i style="left:${r[q.id]}%;background:${q.c}">${symSVG(q.si)}</i></div>`).join('');
       const col=v.c==='g'?'#3ee6b0':v.c==='y'?'#ffd23f':'#ff6b4a',fl=v.bk>(S.bk||0);S.bk=v.bk;
       return{bg:col,lt:v.c!=='r',h:`<div class="corner"><span>${v.p}%</span></div><div class="light" style="background:${col};width:min(30vw,130px)"></div>${H2(v.f?t('goal'):v.c==='g'?t('tap'):v.c==='y'?t('careful2'):t('stop2'),'xl')}${fl?`<p>${t('back')}</p>`:''}<div class="track">${lanes}</div>`,key:'light'+JSON.stringify(v)+JSON.stringify(r)};}
@@ -1204,11 +1241,12 @@ main.addEventListener('click',e=>{
     else{const c=$('#code').value.trim().toUpperCase();if(c.length<4){S.err=t('code');render();return}S.err='';enterRoom(c,false)}
     return;
   }
-  if(b.dataset.g){chooseGame(b.dataset.g==='surprise'?GAMES[Math.floor(Math.random()*GAMES.length)]:b.dataset.g);return}
+  if(b.dataset.g){{const pool=S.st&&S.st.cfg&&S.st.cfg.trip?TRIP:GAMES;chooseGame(b.dataset.g==='surprise'?pool[Math.floor(Math.random()*pool.length)]:b.dataset.g)};return}
   if(b.dataset.p){const st=S.st,v=st&&st.v[me.id];if(v&&(v.k==='vote'||v.k==='ivote')&&!v.d){sendIn({a:'vote',p:b.dataset.p});b.style.outline='3px solid #17142e'}return}
   if(b.dataset.kick){H.players=H.players.filter(p=>p.id!==b.dataset.kick);push();return}
   if(b.id==='bPl'){S.sheet=1;render();return}
   if(b.id==='bGo'){sendIn({a:'go'});return}
+  if(b.dataset.bq!=null){sendIn({a:'bg',i:+b.dataset.bq});b.classList.toggle('on');beep(800,.04);return}
   if(b.dataset.mv!=null){const st=S.st,v=st&&st.v[me.id];if(v&&v.k==='min'&&v.d<0)sendIn({a:'mv',v:+b.dataset.mv});return}
   if(b.id==='bMe'){S.picker=1;render();return}
   if(b.id==='bPickOk'){S.picker=0;render();return}
